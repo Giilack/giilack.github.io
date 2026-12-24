@@ -223,8 +223,8 @@ a:hover { color: var(--tinta); }
 }
 
 /* Prototipo de Figma, se carga al pedirlo */
-.prototipo { position: relative; width: min(100%, (100vh - 5rem) * 1.365); aspect-ratio: 1398 / 1024; margin-inline: auto; border-radius: 14px; overflow: hidden; background: #111827; }
-.prototipo img, .prototipo iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.prototipo { position: relative; width: 100%; aspect-ratio: 1398 / 1024; max-height: calc(100vh - 5rem); border-radius: 14px; overflow: hidden; background: #111827; }
+.prototipo img, .prototipo iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
 .prototipo a { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(12, 18, 32, .55); }
 .prototipo b { padding: 1rem 1.8rem; border-radius: var(--radio); background: #ffffff; color: #1b1c22; font-size: 1.2rem; transition: transform .2s; }
 .prototipo a:hover b { transform: scale(1.05); }
@@ -360,12 +360,16 @@ a:hover { color: var(--tinta); }
 .enlaces small { font-size: .95rem; }
 
 /* Página de cada proyecto */
-.caso-inicio { padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); }
-.caso-inicio h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); font-weight: 800; letter-spacing: -.04em; }
-.caso-inicio .resumen { font-size: 1.3rem; line-height: 1.45; margin-block: 1.25rem 1.75rem; }
+/* La cabecera y las secciones comparten columnas: títulos a la izquierda y texto a la derecha. */
+.caso-inicio, .bloque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 3rem; align-items: baseline; }
+.caso-inicio { row-gap: 1.5rem; padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); }
+.caso-inicio > * { grid-column: 2; }
+.caso-inicio h1 { grid-column: 1; font-size: clamp(2.4rem, 3.6vw, 3.1rem); font-weight: 800; letter-spacing: -.025em; }
+.caso-inicio p, .bloque .texto p, .bloque .puntos { max-width: none; }
+.caso-inicio .resumen { font-size: 1.3rem; line-height: 1.45; }
 .caso-foto { border: 1px solid var(--linea); border-radius: var(--radio); width: 100%; }
-.bloque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 3rem; padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--linea); }
-.bloque h2 { font-size: 1.6rem; }
+.bloque { row-gap: 1rem; padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--linea); }
+.bloque h2 { font-size: 1.6rem; line-height: 1.2; }
 .bloque .texto { display: grid; gap: 1rem; }
 .puntos { display: grid; gap: .7rem; max-width: 65ch; }
 .puntos li { padding-left: 1.4rem; position: relative; }
@@ -373,13 +377,13 @@ a:hover { color: var(--tinta); }
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem; margin: 0; }
 .cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .cifras dt { font-size: .98rem; }
-.cifras dd { margin: 0; color: var(--tinta); font-weight: 800; font-size: 2.4rem; line-height: 1.15; letter-spacing: -.03em; }
+.cifras dd { margin: 0; color: var(--tinta); font-weight: 800; font-size: 2.4rem; line-height: 1.15; letter-spacing: -.01em; }
 .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; padding-bottom: 3.5rem; }
 .galeria figure { margin: 0; }
 .galeria img { border: 1px solid var(--linea); border-radius: var(--radio); }
 .galeria figcaption { margin-top: .6rem; font-size: .98rem; }
-.bloque .escala, .bloque .flujo { padding-inline: 0; }
-.nota { margin-top: 1rem; max-width: 65ch; }
+.bloque .escala { padding: 2.5rem 0 0; }
+.bloque .flujo { padding: 0; }
 .codigo { scroll-margin-top: 1rem; }
 .codigo h2 + p { margin-top: .6rem; }
 .pestanas { display: flex; gap: .5rem; }
@@ -405,7 +409,9 @@ a:hover { color: var(--tinta); }
 .rejilla img { border: 1px solid var(--linea); border-radius: var(--radio); margin-bottom: .5rem; }
 
 @media (max-width: 800px) {
-  .portada, .lamina > .ancho, .lamina:nth-child(odd) > .ancho, .vitrina-titulo, .vitrina, .panel, .bloque, .galeria { grid-template-columns: minmax(0, 1fr); }
+  .portada, .lamina > .ancho, .lamina:nth-child(odd) > .ancho, .vitrina-titulo, .vitrina, .panel, .bloque, .caso-inicio, .galeria { grid-template-columns: minmax(0, 1fr); }
+  .caso-inicio > *, .caso-inicio h1 { grid-column: 1; }
+  .caso-inicio { row-gap: 1.1rem; }
   .cabecera { grid-template-columns: 1fr auto; }
   .menu { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; }
   .portada h1 { font-size: clamp(2.4rem, 12.4vw, 5.5rem); }
