@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALCALED PERÚ: proyecto de Giancarlo Lapa</title>
+  <meta name="description" content="Propuesta académica de un módulo de indicadores comerciales con SQL Server, Azure y Power BI, planificada con Scrum.">
+  <meta name="theme-color" content="#d9f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ALCALED PERÚ: proyecto de Giancarlo Lapa">
+  <meta property="og:description" content="Propuesta académica de un módulo de indicadores comerciales con SQL Server, Azure y Power BI, planificada con Scrum.">
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="../fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/tema.js"></script>
+  <script src="../js/contacto.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="ancho cabecera">
+    <a class="marca" href="../index.html" translate="no">Giancarlo Lapa<span>.</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#habilidades">Habilidades</a>
+      <a href="../index.html#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="tema" type="button" hidden>Modo oscuro</button>
+  </header>
+  <main id="contenido">
+    <article>
+      <div class="ancho">
+      <div class="caso-inicio">
+        <h1>ALCALED PERÚ</h1>
+        <p class="resumen">Propuesta de un módulo de indicadores comerciales, desarrollada como trabajo universitario.</p>
+        
+      </div>
+      
+      <section class="bloque">
+        <h2>El problema</h2>
+        <div class="texto">
+          <p>Los datos de ventas, pedidos, clientes y productos estaban en sistemas separados. La propuesta los reúne para que el área comercial los consulte en un solo panel.</p>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Mi parte</h2>
+        <div class="texto">
+          <ul class="puntos">
+            <li>Asumí el rol de Scrum Master en la planificación.</li>
+            <li>Analicé los procesos comerciales y la información que necesita cada área.</li>
+            <li>Elaboré el Project Charter y el plan de implementación por sprints.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>La solución propuesta</h2>
+        <div class="texto">
+          <ul class="flujo" aria-label="Recorrido de los datos en la propuesta">
+            <li>Ventas y pedidos</li><li>Data Factory</li><li>Lakehouse</li><li>Power BI</li>
+          </ul><p>Los datos se copian con Azure Data Factory, se guardan en un Lakehouse y se consultan desde Power BI y una API REST.</p>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Tecnologías de la propuesta</h2>
+        <div class="texto">
+          <p>SQL Server, Power BI, Microsoft Azure y API REST.</p>
+        </div>
+      </section>
+      
+      </div>
+    </article>
+    <nav class="siguiente" aria-label="Siguiente proyecto"><div class="ancho"><a href="promart.html">Siguiente proyecto: Promart</a></div></nav>
+  </main>
+  <footer class="contacto" id="contacto">
+    <div class="ancho seccion">
+      <div class="panel">
+        <div class="invitacion">
+          <h2>¿Trabajamos juntos?</h2>
+          <p>Busco prácticas preprofesionales en desarrollo frontend o diseño UI/UX en Lima. Escríbeme y te respondo por correo.</p>
+          <a class="correo" href="mailto:giancarlo.lapacuniias@gmail.com">giancarlo.lapacuniias@gmail.com</a>
+          <div class="acciones">
+            <a class="escribir" href="mailto:giancarlo.lapacuniias@gmail.com?subject=Pr%C3%A1cticas%20preprofesionales">Escribirme</a>
+            <button class="copiar" type="button" hidden>Copiar correo</button>
+            <span class="aviso" role="status"></span>
+          </div>
+        </div>
+        <ul class="enlaces">
+          <li><a href="https://www.linkedin.com/in/giancarlo-lapa-cunias-1419a1434"><span><img src="../img/logos/linkedin.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>LinkedIn</b><small>Mi perfil profesional</small></div></a></li>
+          <li><a href="https://github.com/Giilack"><span><img src="../img/logos/github.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>GitHub</b><small>El código de mis proyectos</small></div></a></li>
+          <li><a href="../cv/CV_GiancarloLapa.pdf"><span><img src="../img/logos/cv.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>CV en PDF</b><small>Una página, para leer o imprimir</small></div></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

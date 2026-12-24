@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartBusiness: proyecto de Giancarlo Lapa</title>
+  <meta name="description" content="Sistema de inventario para mypes diseñado en Figma y desarrollado en Angular, con mejoras de accesibilidad y pruebas con usuarios.">
+  <meta name="theme-color" content="#d9f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SmartBusiness: proyecto de Giancarlo Lapa">
+  <meta property="og:description" content="Sistema de inventario para mypes diseñado en Figma y desarrollado en Angular, con mejoras de accesibilidad y pruebas con usuarios.">
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="../fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/tema.js"></script>
+  <script src="../js/contacto.js" defer></script>
+  <script src="../js/codigo.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="ancho cabecera">
+    <a class="marca" href="../index.html" translate="no">Giancarlo Lapa<span>.</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#habilidades">Habilidades</a>
+      <a href="../index.html#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="tema" type="button" hidden>Modo oscuro</button>
+  </header>
+  <main id="contenido">
+    <article>
+      <div class="ancho">
+      <div class="caso-inicio">
+        <h1>SmartBusiness</h1>
+        <p class="resumen">Sistema de gestión de inventario para mypes, diseñado en Figma y desarrollado en Angular.</p>
+        <div class="acciones">
+          <a class="boton principal" href="https://smartbusiness-demo.onrender.com/login?demo=1">Abrir la app</a>
+          <a class="boton" href="#codigo">Ver el código</a>
+          <a class="boton" href="https://github.com/Giilack/smartbusiness-frontend-2026">Repositorio del frontend</a>
+          <a class="boton" href="https://github.com/Giilack/smartbusiness-backend-2026">Repositorio del backend</a>
+        </div>
+        <p class="nota">Entras sin registrarte, con un negocio de ejemplo. El servidor es gratuito y se apaga cuando nadie lo usa, así que la primera vez puede tardar un par de minutos.</p>
+      </div>
+      <img class="caso-foto" src="../img/sb-panel.webp" width="1366" height="859" fetchpriority="high" alt="Panel de SmartBusiness con ingresos del día, productos activos, stock bajo y alertas">
+      <p style="margin-block:.75rem 3rem">El panel avisa qué productos están por agotarse y cuáles se venden más o menos.</p>      
+      <section class="bloque">
+        <h2>El problema</h2>
+        <div class="texto">
+          <p>Un negocio pequeño necesita saber qué tiene en stock sin aprender un sistema complicado. Por eso el proyecto se centró en que fuera fácil de usar, tanto para el dueño como para sus empleados.</p>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Mi parte</h2>
+        <div class="texto">
+          <ul class="puntos">
+            <li>Diseñé los prototipos en Figma: colores, tipografía y pantallas.</li>
+            <li>Trasladé esa identidad visual al frontend en Angular.</li>
+            <li>Revisé la interfaz con las heurísticas de Nielsen y corregí problemas de uso.</li>
+            <li>Apliqué mejoras de accesibilidad según WCAG 2.2, nivel AA, y las comprobé con axe-core.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Prueba con usuarios</h2>
+        <div class="texto">
+          <div class="escala" role="img" aria-label="Puntaje SUS promedio de 84,5 sobre 100">
+            <div class="barra"><span class="valor"></span><span class="cifra">84,5</span></div>
+            <div class="topes"><span>0</span><span>Puntaje SUS</span><span>100</span></div>
+          </div><p>Cinco personas usaron el sistema y respondieron el cuestionario SUS, que mide la facilidad de uso de 0 a 100. El promedio fue 84,5.</p>
+        </div>
+      </section>
+      <section class="bloque codigo" id="codigo">
+        <div><h2>El código</h2><p>Es un trabajo en equipo y los dos repositorios son públicos.</p></div>
+        <div class="texto">
+          <div class="pestanas" role="tablist" aria-label="Parte del sistema" hidden>
+            <button type="button" role="tab" id="t-backend" aria-controls="c-backend" aria-selected="true">Backend</button>
+            <button type="button" role="tab" id="t-frontend" aria-controls="c-frontend" aria-selected="false" tabindex="-1">Frontend</button>
+          </div>
+          <div class="fragmento" id="c-backend">
+            <h3>Backend: Java y Spring Boot</h3>
+            <p>Un empleado puede corregir el motivo de un movimiento de inventario durante 24 horas. Después, solo puede hacerlo el dueño.</p>
+            <pre tabindex="0" aria-label="Código de MovimientoInventarioCommandServiceImpl.java" translate="no"><code><span class="c-c">// El empleado puede corregir sus errores recientes; pasado un día, solo el dueño.</span>
+<span class="c-k">boolean</span> esDueno = TenantContext.getRolActual() == RolNegocio.DUENO;
+<span class="c-k">if</span> (!esDueno &amp;&amp; movimiento.getFechaMovimiento() != <span class="c-k">null</span>
+        &amp;&amp; movimiento.getFechaMovimiento().isBefore(LocalDateTime.now().minusHours(24))) {
+    <span class="c-k">throw</span> <span class="c-k">new</span> AccesoNoAutorizadoException(<span class="c-s">"Pasadas 24 horas, solo el dueño puede corregir el motivo de un movimiento."</span>);
+}
+
+<span class="c-k">String</span> nuevo = command.motivo() == <span class="c-k">null</span> ? <span class="c-s">""</span> : command.motivo().trim();
+<span class="c-k">if</span> (nuevo.endsWith(MARCA_CORREGIDO)) {
+    nuevo = nuevo.substring(0, nuevo.length() - MARCA_CORREGIDO.length()).trim();
+}
+<span class="c-k">if</span> (nuevo.isEmpty()) {
+    <span class="c-k">throw</span> <span class="c-k">new</span> ReglaNegocioException(<span class="c-s">"Escribe el motivo correcto."</span>);
+}
+movimiento.setMotivo(nuevo + MARCA_CORREGIDO);
+<span class="c-k">return</span> movimientoRepository.save(movimiento);</code></pre>
+            <p class="enlaces-codigo"><a href="https://github.com/Giilack/smartbusiness-backend-2026/blob/main/src/main/java/com/smartbusiness/inventario/application/internal/commandservices/MovimientoInventarioCommandServiceImpl.java#L102-L117">Ver MovimientoInventarioCommandServiceImpl.java en GitHub</a><a href="https://github.com/Giilack/smartbusiness-backend-2026">Abrir todo el backend</a></p>
+          </div>
+          <div class="fragmento" id="c-frontend">
+            <h3>Frontend: Angular y TypeScript</h3>
+            <p>Una venta se puede registrar solo con el teclado: Enter agrega el producto y Ctrl + Enter la confirma.</p>
+            <pre tabindex="0" aria-label="Código de venta-form.ts" translate="no"><code><span class="c-k">protected</span> onAtajoRegistrar(ev: Event): <span class="c-k">void</span> {
+  ev.preventDefault();
+  <span class="c-k">this</span>.registrar();
+}
+
+<span class="c-c">/** Enter en el buscador: agrega el primer resultado y deja el buscador listo. */</span>
+agregarPrimero(): <span class="c-k">void</span> {
+  <span class="c-k">const</span> p = <span class="c-k">this</span>.disponibles()[0];
+  <span class="c-k">if</span> (p) {
+    <span class="c-k">this</span>.agregar(p);
+    <span class="c-k">this</span>.busqueda.set(<span class="c-s">''</span>);
+  }
+}
+
+agregar(p: ProductoResponse): <span class="c-k">void</span> {
+  <span class="c-k">this</span>.carrito.update((c) =&gt; [...c, { producto: p, cantidad: 1 }]);
+}</code></pre>
+            <p class="enlaces-codigo"><a href="https://github.com/Giilack/smartbusiness-frontend-2026/blob/main/src/app/features/ventas/venta-form/venta-form.ts#L106-L122">Ver venta-form.ts en GitHub</a><a href="https://github.com/Giilack/smartbusiness-frontend-2026">Abrir todo el frontend</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Tecnologías</h2>
+        <div class="texto">
+          <p>Figma, Angular, TypeScript, Java 17, Spring Boot, MySQL y Gemini para el asistente del sistema.</p>
+        </div>
+      </section>
+      <div class="galeria"><figure><img src="../img/sb-productos.webp" width="1366" height="859" loading="lazy" alt="Catálogo de productos con su precio y nivel de stock"><figcaption>El catálogo marca con ícono, texto y color el nivel de stock.</figcaption></figure><figure><img src="../img/sb-venta.webp" width="1366" height="859" loading="lazy" alt="Registro de una venta con productos en el carrito"><figcaption>Una venta se registra con el mouse o solo con el teclado.</figcaption></figure></div>
+      <p style="padding-bottom:3rem">El negocio, los productos y las ventas que aparecen son de ejemplo.</p>
+      </div>
+    </article>
+    <nav class="siguiente" aria-label="Siguiente proyecto"><div class="ancho"><a href="alcaled.html">Siguiente proyecto: ALCALED PERÚ</a></div></nav>
+  </main>
+  <footer class="contacto" id="contacto">
+    <div class="ancho seccion">
+      <div class="panel">
+        <div class="invitacion">
+          <h2>¿Trabajamos juntos?</h2>
+          <p>Busco prácticas preprofesionales en desarrollo frontend o diseño UI/UX en Lima. Escríbeme y te respondo por correo.</p>
+          <a class="correo" href="mailto:giancarlo.lapacuniias@gmail.com">giancarlo.lapacuniias@gmail.com</a>
+          <div class="acciones">
+            <a class="escribir" href="mailto:giancarlo.lapacuniias@gmail.com?subject=Pr%C3%A1cticas%20preprofesionales">Escribirme</a>
+            <button class="copiar" type="button" hidden>Copiar correo</button>
+            <span class="aviso" role="status"></span>
+          </div>
+        </div>
+        <ul class="enlaces">
+          <li><a href="https://www.linkedin.com/in/giancarlo-lapa-cunias-1419a1434"><span><img src="../img/logos/linkedin.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>LinkedIn</b><small>Mi perfil profesional</small></div></a></li>
+          <li><a href="https://github.com/Giilack"><span><img src="../img/logos/github.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>GitHub</b><small>El código de mis proyectos</small></div></a></li>
+          <li><a href="../cv/CV_GiancarloLapa.pdf"><span><img src="../img/logos/cv.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>CV en PDF</b><small>Una página, para leer o imprimir</small></div></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

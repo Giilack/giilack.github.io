@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HistoriaMed: proyecto de Giancarlo Lapa</title>
+  <meta name="description" content="Historia clínica electrónica con IA hecha con React, TypeScript, Spring Boot y PostgreSQL. Rol, resultados y pantallas.">
+  <meta name="theme-color" content="#d9f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HistoriaMed: proyecto de Giancarlo Lapa">
+  <meta property="og:description" content="Historia clínica electrónica con IA hecha con React, TypeScript, Spring Boot y PostgreSQL. Rol, resultados y pantallas.">
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="../fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/tema.js"></script>
+  <script src="../js/contacto.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="ancho cabecera">
+    <a class="marca" href="../index.html" translate="no">Giancarlo Lapa<span>.</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#habilidades">Habilidades</a>
+      <a href="../index.html#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="tema" type="button" hidden>Modo oscuro</button>
+  </header>
+  <main id="contenido">
+    <article>
+      <div class="ancho">
+      <div class="caso-inicio">
+        <h1>HistoriaMed</h1>
+        <p class="resumen">Sistema web de historias clínicas para consulta externa, con una IA que extrae datos de los documentos del paciente.</p>
+        <div class="acciones">
+          <a class="boton principal" href="https://front-historia-med.vercel.app">Abrir la web</a>
+          <a class="boton" href="https://github.com/Giilack/front-HistoriaMed">Código del frontend</a>
+          <a class="boton" href="https://github.com/Giilack/Back-HistoriaMed">Código del backend</a>
+        </div>
+      </div>
+      <img class="caso-foto" src="../img/hm-ia.webp" width="1366" height="859" fetchpriority="high" alt="Documento clínico a la izquierda y, a la derecha, los datos que propone la IA para revisar">
+      <p style="margin-block:.75rem 3rem">El médico compara el documento con lo que propone la IA y valida cada dato.</p>
+      <section class="bloque">
+        <h2>El problema</h2>
+        <div class="texto">
+          <p>La información de un paciente suele estar repartida en papeles y archivos de distintos centros. HistoriaMed la reúne en una sola historia y sigue el recorrido de la atención: admisión, triaje y médico.</p>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Mi parte</h2>
+        <div class="texto">
+          <p>Trabajé en un equipo Scrum de seis integrantes, dentro del equipo de desarrollo.</p><ul class="puntos">
+            <li>Desarrollé la base del sistema y módulos de frontend y backend.</li>
+            <li>Integré Gemini para la extracción de datos y para el asistente clínico.</li>
+            <li>Mejoré la navegación y la accesibilidad de la interfaz.</li>
+            <li>Revisé los Pull Requests, publiqué las versiones y desplegué en la nube.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Resultados</h2>
+        <div class="texto">
+          <dl class="cifras">
+            <div><dt>de líneas del backend cubiertas por pruebas</dt><dd>86,1&nbsp;%</dd></div>
+            <div><dt>pruebas automáticas sin fallas</dt><dd>211</dd></div>
+            <div><dt>en rendimiento móvil, medido con PageSpeed Insights</dt><dd>100</dd></div>
+          </dl><p>Mediciones del proyecto entre el 31 de octubre y el 1 de noviembre de 2026.</p>
+        </div>
+      </section>
+      <section class="bloque">
+        <h2>Tecnologías</h2>
+        <div class="texto">
+          <p>React, TypeScript, Tailwind CSS, Vite, Java 21, Spring Boot, PostgreSQL, Docker, GitHub Actions, Vercel, Render y Gemini.</p>
+        </div>
+      </section>
+      <div class="galeria"><figure><img src="../img/hm-inicio.webp" width="1366" height="859" loading="lazy" alt="Inicio del médico con la lista de siguientes pacientes"><figcaption>El médico ve primero a los pacientes urgentes.</figcaption></figure><figure><img src="../img/hm-historia.webp" width="1366" height="859" loading="lazy" alt="Resumen clínico con alergias y triajes"><figcaption>Alergias y triajes en un mismo resumen.</figcaption></figure><figure><img src="../img/hm-asistente.webp" width="1366" height="859" loading="lazy" alt="Asistente clínico respondiendo una pregunta"><figcaption>El asistente responde sobre la historia e indica de dónde sale el dato.</figcaption></figure><figure><img src="../img/hm-carga.webp" width="1366" height="859" loading="lazy" alt="Formulario para subir un documento clínico"><figcaption>Carga de documentos en PDF o imagen.</figcaption></figure></div><p style="padding-bottom:3rem">Todos los pacientes que aparecen son ficticios.</p>
+      </div>
+    </article>
+    <nav class="siguiente" aria-label="Siguiente proyecto"><div class="ancho"><a href="smartbusiness.html">Siguiente proyecto: SmartBusiness</a></div></nav>
+  </main>
+  <footer class="contacto" id="contacto">
+    <div class="ancho seccion">
+      <div class="panel">
+        <div class="invitacion">
+          <h2>¿Trabajamos juntos?</h2>
+          <p>Busco prácticas preprofesionales en desarrollo frontend o diseño UI/UX en Lima. Escríbeme y te respondo por correo.</p>
+          <a class="correo" href="mailto:giancarlo.lapacuniias@gmail.com">giancarlo.lapacuniias@gmail.com</a>
+          <div class="acciones">
+            <a class="escribir" href="mailto:giancarlo.lapacuniias@gmail.com?subject=Pr%C3%A1cticas%20preprofesionales">Escribirme</a>
+            <button class="copiar" type="button" hidden>Copiar correo</button>
+            <span class="aviso" role="status"></span>
+          </div>
+        </div>
+        <ul class="enlaces">
+          <li><a href="https://www.linkedin.com/in/giancarlo-lapa-cunias-1419a1434"><span><img src="../img/logos/linkedin.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>LinkedIn</b><small>Mi perfil profesional</small></div></a></li>
+          <li><a href="https://github.com/Giilack"><span><img src="../img/logos/github.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>GitHub</b><small>El código de mis proyectos</small></div></a></li>
+          <li><a href="../cv/CV_GiancarloLapa.pdf"><span><img src="../img/logos/cv.svg" width="40" height="40" loading="lazy" alt=""></span><div><b>CV en PDF</b><small>Una página, para leer o imprimir</small></div></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
