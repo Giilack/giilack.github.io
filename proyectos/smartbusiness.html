@@ -58,6 +58,7 @@
             <li>Trasladé esa identidad visual al frontend en Angular.</li>
             <li>Revisé la interfaz con las heurísticas de Nielsen y corregí problemas de uso.</li>
             <li>Apliqué mejoras de accesibilidad según WCAG 2.2, nivel AA, y las comprobé con axe-core.</li>
+            <li>Me encargué de la prueba de usabilidad con cinco personas.</li>
           </ul>
         </div>
       </section>
@@ -71,32 +72,11 @@
         </div>
       </section>
       <section class="bloque codigo" id="codigo">
-        <div><h2>El código</h2><p>Es un trabajo en equipo y los dos repositorios son públicos.</p></div>
+        <div><h2>El código</h2><p>Fue un trabajo en equipo: yo me encargué del diseño, el frontend y la usabilidad, y mis compañeros del backend.</p></div>
         <div class="texto">
           <div class="pestanas" role="tablist" aria-label="Parte del sistema" hidden>
-            <button type="button" role="tab" id="t-backend" aria-controls="c-backend" aria-selected="true">Backend</button>
-            <button type="button" role="tab" id="t-frontend" aria-controls="c-frontend" aria-selected="false" tabindex="-1">Frontend</button>
-          </div>
-          <div class="fragmento" id="c-backend">
-            <h3>Backend: Java y Spring Boot</h3>
-            <p>Un empleado puede corregir el motivo de un movimiento de inventario durante 24 horas. Después, solo puede hacerlo el dueño.</p>
-            <pre tabindex="0" aria-label="Código de MovimientoInventarioCommandServiceImpl.java" translate="no"><code><span class="c-c">// El empleado puede corregir sus errores recientes; pasado un día, solo el dueño.</span>
-<span class="c-k">boolean</span> esDueno = TenantContext.getRolActual() == RolNegocio.DUENO;
-<span class="c-k">if</span> (!esDueno &amp;&amp; movimiento.getFechaMovimiento() != <span class="c-k">null</span>
-        &amp;&amp; movimiento.getFechaMovimiento().isBefore(LocalDateTime.now().minusHours(24))) {
-    <span class="c-k">throw</span> <span class="c-k">new</span> AccesoNoAutorizadoException(<span class="c-s">"Pasadas 24 horas, solo el dueño puede corregir el motivo de un movimiento."</span>);
-}
-
-<span class="c-k">String</span> nuevo = command.motivo() == <span class="c-k">null</span> ? <span class="c-s">""</span> : command.motivo().trim();
-<span class="c-k">if</span> (nuevo.endsWith(MARCA_CORREGIDO)) {
-    nuevo = nuevo.substring(0, nuevo.length() - MARCA_CORREGIDO.length()).trim();
-}
-<span class="c-k">if</span> (nuevo.isEmpty()) {
-    <span class="c-k">throw</span> <span class="c-k">new</span> ReglaNegocioException(<span class="c-s">"Escribe el motivo correcto."</span>);
-}
-movimiento.setMotivo(nuevo + MARCA_CORREGIDO);
-<span class="c-k">return</span> movimientoRepository.save(movimiento);</code></pre>
-            <p class="enlaces-codigo"><a href="https://github.com/Giilack/smartbusiness-backend-2026/blob/main/src/main/java/com/smartbusiness/inventario/application/internal/commandservices/MovimientoInventarioCommandServiceImpl.java#L102-L117">Ver MovimientoInventarioCommandServiceImpl.java en GitHub</a><a href="https://github.com/Giilack/smartbusiness-backend-2026">Abrir todo el backend</a></p>
+            <button type="button" role="tab" id="t-frontend" aria-controls="c-frontend" aria-selected="true">Frontend</button>
+            <button type="button" role="tab" id="t-backend" aria-controls="c-backend" aria-selected="false" tabindex="-1">Backend</button>
           </div>
           <div class="fragmento" id="c-frontend">
             <h3>Frontend: Angular y TypeScript</h3>
@@ -119,6 +99,27 @@ agregar(p: ProductoResponse): <span class="c-k">void</span> {
   <span class="c-k">this</span>.carrito.update((c) =&gt; [...c, { producto: p, cantidad: 1 }]);
 }</code></pre>
             <p class="enlaces-codigo"><a href="https://github.com/Giilack/smartbusiness-frontend-2026/blob/main/src/app/features/ventas/venta-form/venta-form.ts#L106-L122">Ver venta-form.ts en GitHub</a><a href="https://github.com/Giilack/smartbusiness-frontend-2026">Abrir todo el frontend</a></p>
+          </div>
+          <div class="fragmento" id="c-backend">
+            <h3>Backend: Java y Spring Boot</h3>
+            <p>Un empleado puede corregir el motivo de un movimiento de inventario durante 24 horas. Después, solo puede hacerlo el dueño.</p>
+            <pre tabindex="0" aria-label="Código de MovimientoInventarioCommandServiceImpl.java" translate="no"><code><span class="c-c">// El empleado puede corregir sus errores recientes; pasado un día, solo el dueño.</span>
+<span class="c-k">boolean</span> esDueno = TenantContext.getRolActual() == RolNegocio.DUENO;
+<span class="c-k">if</span> (!esDueno &amp;&amp; movimiento.getFechaMovimiento() != <span class="c-k">null</span>
+        &amp;&amp; movimiento.getFechaMovimiento().isBefore(LocalDateTime.now().minusHours(24))) {
+    <span class="c-k">throw</span> <span class="c-k">new</span> AccesoNoAutorizadoException(<span class="c-s">"Pasadas 24 horas, solo el dueño puede corregir el motivo de un movimiento."</span>);
+}
+
+<span class="c-k">String</span> nuevo = command.motivo() == <span class="c-k">null</span> ? <span class="c-s">""</span> : command.motivo().trim();
+<span class="c-k">if</span> (nuevo.endsWith(MARCA_CORREGIDO)) {
+    nuevo = nuevo.substring(0, nuevo.length() - MARCA_CORREGIDO.length()).trim();
+}
+<span class="c-k">if</span> (nuevo.isEmpty()) {
+    <span class="c-k">throw</span> <span class="c-k">new</span> ReglaNegocioException(<span class="c-s">"Escribe el motivo correcto."</span>);
+}
+movimiento.setMotivo(nuevo + MARCA_CORREGIDO);
+<span class="c-k">return</span> movimientoRepository.save(movimiento);</code></pre>
+            <p class="enlaces-codigo"><a href="https://github.com/Giilack/smartbusiness-backend-2026/blob/main/src/main/java/com/smartbusiness/inventario/application/internal/commandservices/MovimientoInventarioCommandServiceImpl.java#L102-L117">Ver MovimientoInventarioCommandServiceImpl.java en GitHub</a><a href="https://github.com/Giilack/smartbusiness-backend-2026">Abrir todo el backend</a></p>
           </div>
         </div>
       </section>
